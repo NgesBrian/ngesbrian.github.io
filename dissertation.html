@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta
+        name="description"
+        content="Ph.D. dissertation of Nges Brian Njungle (Arizona State University, 2026): Enabling Scalable and Practical Design Automation for Emerging Privacy-Preserving Technologies. A composable four-layer architecture for privacy-preserving systems built on homomorphic encryption."
+    />
+    <meta
+        name="keywords"
+        content="Nges Brian Njungle, dissertation, Ph.D., homomorphic encryption, privacy-preserving technologies, FHEON, SentinelTouch, VIPER, ZOIS, FAVE, OpenFHE, design automation, Arizona State University"
+    />
+    <title>Dissertation | Nges Brian Njungle</title>
+    <script src="theme.js"></script>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        /* Layer palette (light / dark) */
+        :root {
+            --l0: #6b46c1; --l0-soft: #f3efff;
+            --l1: #2b6cb0; --l1-soft: #ebf4ff;
+            --l2: #2c7a7b; --l2-soft: #e6fffa;
+            --l3: #c05621; --l3-soft: #fff5eb;
+        }
+        [data-theme="dark"] {
+            --l0: #b794f4; --l0-soft: #241d33;
+            --l1: #63b3ed; --l1-soft: #182634;
+            --l2: #4fd1c5; --l2-soft: #132b29;
+            --l3: #f6ad55; --l3-soft: #33251a;
+        }
+        .l0 { --lc: var(--l0); --ls: var(--l0-soft); }
+        .l1 { --lc: var(--l1); --ls: var(--l1-soft); }
+        .l2 { --lc: var(--l2); --ls: var(--l2-soft); }
+        .l3 { --lc: var(--l3); --ls: var(--l3-soft); }
+
+        /* ---------- Hero ---------- */
+        .crumbs {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 1.4rem;
+        }
+        .crumbs a { color: var(--text-muted); }
+        .crumbs a:hover { color: var(--accent-color); }
+
+        .diss-kicker {
+            display: inline-block;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: var(--accent-color);
+            background: var(--accent-soft);
+            border-radius: 999px;
+            padding: 0.3rem 0.85rem;
+            margin-bottom: 1.1rem;
+        }
+        .diss-title {
+            font-size: 2.5rem;
+            color: var(--text-main);
+            margin-bottom: 1rem;
+            max-width: 860px;
+            letter-spacing: -0.3px;
+        }
+        .facts {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            border: 1px solid var(--border-light);
+            border-radius: 8px;
+            background: var(--bg-elevated);
+            overflow: hidden;
+            margin: 0 0 1.6rem;
+        }
+        .fact {
+            padding: 0.9rem 1.1rem;
+            border-right: 1px solid var(--border-light);
+        }
+        .fact:last-child { border-right: none; }
+        .fact dt {
+            font-size: 0.72rem;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            font-weight: 700;
+            color: var(--text-muted);
+            margin-bottom: 0.2rem;
+        }
+        .fact dd {
+            margin: 0;
+            font-weight: 600;
+            color: var(--text-main);
+            font-size: 0.98rem;
+        }
+        .hero-actions {
+            display: flex;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+        }
+
+        /* ---------- Summary ---------- */
+        .summary {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr;
+            gap: 3rem;
+            align-items: start;
+        }
+        .summary p { margin-top: 0; }
+        .question {
+            border-left: 4px solid var(--accent-color);
+            background: var(--bg-elevated);
+            border-radius: 0 var(--radius) var(--radius) 0;
+            padding: 1.3rem 1.4rem;
+            box-shadow: var(--shadow-sm);
+        }
+        .question-label {
+            font-size: 0.72rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 700;
+            color: var(--text-muted);
+            margin-bottom: 0.5rem;
+        }
+        .question p {
+            font-family: var(--serif);
+            font-size: 1.2rem;
+            line-height: 1.45;
+            color: var(--text-main);
+            margin: 0;
+        }
+
+        /* ---------- Figure ---------- */
+        .sys-figure { margin: 0; }
+        .sys-figure a {
+            display: block;
+            background: #ffffff;
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius);
+            padding: 1.2rem;
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+        }
+        .sys-figure a:hover { box-shadow: var(--shadow-md); }
+        .sys-figure img {
+            display: block;
+            width: 100%;
+            max-width: 820px;
+            height: auto;
+            margin: 0 auto;
+        }
+        .sys-figure figcaption {
+            font-size: 0.88rem;
+            color: var(--text-muted);
+            margin-top: 0.7rem;
+        }
+
+        /* ---------- Layer cards ---------- */
+        .layers {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+        .layer-card {
+            background: var(--bg-elevated);
+            border: 1px solid var(--border-light);
+            border-top: 3px solid var(--lc);
+            border-radius: var(--radius);
+            padding: 1.1rem 1.2rem;
+            display: flex;
+            flex-direction: column;
+        }
+        .layer-card .badge {
+            align-self: flex-start;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            font-weight: 700;
+            color: var(--lc);
+            background: var(--ls);
+            border-radius: 4px;
+            padding: 0.15rem 0.5rem;
+            margin-bottom: 0.5rem;
+        }
+        .layer-card h3 {
+            font-size: 1.15rem;
+            color: var(--text-main);
+            margin-bottom: 0.35rem;
+        }
+        .layer-card p {
+            font-size: 0.92rem;
+            color: var(--text-muted);
+            margin: 0 0 0.8rem;
+            flex-grow: 1;
+        }
+        .layer-card .tag { margin-bottom: 0; }
+
+        /* ---------- Committee & cite ---------- */
+        .committee-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        .committee-list li {
+            padding: 0.55rem 0;
+            border-bottom: 1px solid var(--border-light);
+            display: flex;
+            justify-content: space-between;
+            gap: 1rem;
+        }
+        .committee-list li:last-child { border-bottom: none; }
+        .committee-list .role {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+        .cite-box { position: relative; }
+        pre.bibtex {
+            background: var(--bg-elevated);
+            border: 1px solid var(--border-light);
+            border-radius: 6px;
+            padding: 1rem 1.2rem;
+            font-size: 0.84rem;
+            overflow-x: auto;
+            color: var(--text-main);
+            margin: 0;
+            line-height: 1.5;
+        }
+        .copy-btn {
+            position: absolute;
+            top: 0.6rem;
+            right: 0.6rem;
+            font-size: 0.78rem;
+            font-weight: 600;
+            padding: 0.25rem 0.65rem;
+            border-radius: 4px;
+            border: 1px solid var(--border-light);
+            background: var(--bg-secondary);
+            color: var(--accent-color);
+            cursor: pointer;
+        }
+        .copy-btn:hover { background: var(--border-light); }
+
+        @media (max-width: 900px) {
+            .summary { grid-template-columns: 1fr; gap: 1.5rem; }
+            .layers { grid-template-columns: 1fr 1fr; }
+        }
+        @media (max-width: 768px) {
+            .diss-title { font-size: 1.8rem; }
+            .facts { grid-template-columns: 1fr 1fr; }
+            .fact:nth-child(2) { border-right: none; }
+            .fact:nth-child(-n+2) { border-bottom: 1px solid var(--border-light); }
+            .layers { grid-template-columns: 1fr; }
+            .sys-figure a { padding: 0.6rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="index.html" class="logo">Nges Brian</a>
+        <div class="header-controls">
+            <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle Dark Mode" id="theme-btn">🌙</button>
+            <button class="menu-toggle" onclick="toggleMenu()" aria-label="Toggle Menu">☰</button>
+        </div>
+        <nav id="nav-menu">
+            <a href="index.html#about">About</a>
+            <a href="index.html#news">News</a>
+            <a href="index.html#projects">Projects</a>
+            <a href="index.html#publications">Publications</a>
+            <a href="index.html#experience">Experience</a>
+            <a href="index.html#awards">Awards</a>
+            <a href="index.html#community">Community</a>
+            <a href="#contact">Contact</a>
+            <a href="dissertation.html" class="active" aria-current="page">Dissertation</a>
+            <a href="CV.pdf" target="_blank" class="nav-cta">Resume</a>
+        </nav>
+    </header>
+
+    <!-- Hero + summary -->
+    <div class="container">
+        <section id="top">
+            <div class="crumbs"><a href="index.html">Home</a> &nbsp;/&nbsp; Dissertation</div>
+            <span class="diss-kicker">Ph.D. Dissertation</span>
+            <h1 class="diss-title">Enabling Scalable and Practical Design Automation for Emerging Privacy-Preserving Technologies</h1>
+            <dl class="facts">
+                <div class="fact"><dt>Author</dt><dd>Nges Brian Njungle</dd></div>
+                <div class="fact"><dt>Degree</dt><dd>Ph.D., Computer Engineering</dd></div>
+                <div class="fact"><dt>Institution</dt><dd><a href="https://www.asu.edu/" target="_blank">Arizona State University</a></dd></div>
+                <div class="fact"><dt>Conferred</dt><dd>December 2026</dd></div>
+            </dl>
+            <div class="hero-actions">
+                <a href="https://www.proquest.com/openview/fb0b76970e6c1df066ea98d8a45bad71/1?pq-origsite=gscholar&amp;cbl=18750&amp;diss=y" target="_blank" class="btn">Read the full dissertation (PDF)</a>
+                <a href="#cite" class="btn-ghost">Cite</a>
+            </div>
+        </section>
+
+        <section id="overview" style="margin-top: 3.5rem;">
+            <h2 class="section-title">Overview</h2>
+            <div class="summary">
+                <div>
+                    <p>Privacy-preserving technologies make it possible to compute on sensitive data without exposing it, yet they are rarely deployed. Advances in cryptography, systems, and hardware have happened in isolation. As a result, each system is built ad hoc, with its own trust assumptions and no guarantee that its implementation matches its security proofs.</p>
+                    <p>This dissertation treats every privacy-preserving system as an instance of one formally composable <strong>four-layer architecture</strong>. A composition theorem reduces end-to-end security to the root-of-trust layer. Each layer can then be optimized for efficiency and usability on its own, while security holds for the whole system.</p>
+                </div>
+                <aside class="question">
+                    <div class="question-label">Research question</div>
+                    <p>How can fragmented advances in privacy-enhancing technologies become one cohesive methodology for scalable, end-to-end systems?</p>
+                </aside>
+            </div>
+        </section>
+    </div>
+
+    <!-- Architecture + contributions -->
+    <div class="section-alt">
+        <div class="container">
+            <section id="architecture">
+                <h2 class="section-title">Architecture &amp; Contributions</h2>
+                <figure class="sys-figure">
+                    <a href="images/system_design.svg" target="_blank" title="Open full-size figure">
+                        <img src="images/system_design.svg" alt="System design: homomorphic encryption primitives feed FHEON, which powers SentinelTouch, encrypted MLaaS, and VIPER inside ZOIS, while FAVE analyzes the primitives to produce verified homomorphic encryption primitives." loading="lazy">
+                    </a>
+                    <figcaption>The architecture instantiated with homomorphic encryption. Select the figure to open it full size.</figcaption>
+                </figure>
+
+                <div class="layers">
+                    <div class="layer-card l0">
+                        <span class="badge">L0 · Root of Trust</span>
+                        <h3>HE Primitives</h3>
+                        <p>Key generation, encryption, decryption, and evaluation from OpenFHE. Every layer above inherits its security.</p>
+                    </div>
+                    <div class="layer-card l1">
+                        <span class="badge">L1 · Library</span>
+                        <h3>FHEON</h3>
+                        <p>A configurable framework for encrypted neural networks. It supports inference and training, and it is evaluated on LeNet-5, VGG, and ResNet models.</p>
+                        <div>
+                            <a href="https://github.com/stamcenter/fheon" target="_blank" class="tag">GitHub</a>
+                            <a href="https://arxiv.org/abs/2510.03996" target="_blank" class="tag">Paper</a>
+                        </div>
+                    </div>
+                    <div class="layer-card l3">
+                        <span class="badge">L3 · Verification</span>
+                        <h3>FAVE</h3>
+                        <p>Binary analysis that detects timing side channels and memory-safety bugs in the deployed L0 implementation, applied to OpenFHE.</p>
+                    </div>
+                    <div class="layer-card l2">
+                        <span class="badge">L2 · Application</span>
+                        <h3>SentinelTouch</h3>
+                        <p>Fingerprint authentication and identification performed entirely on encrypted biometric data.</p>
+                        <div>
+                            <a href="https://github.com/stamcenter/sentineltouch" target="_blank" class="tag">GitHub</a>
+                            <a href="https://petsymposium.org/popets/2026/popets-2026-0041.pdf" target="_blank" class="tag">Paper</a>
+                        </div>
+                    </div>
+                    <div class="layer-card l2">
+                        <span class="badge">L2 · Application</span>
+                        <h3>VIPER</h3>
+                        <p>Private information retrieval: users query remote records anonymously and can verify the integrity of the results.</p>
+                        <div>
+                            <a href="https://www.pqcsecure.org/pir.html" target="_blank" class="tag">Website</a>
+                        </div>
+                    </div>
+                    <div class="layer-card l2">
+                        <span class="badge">L2 · Composed System</span>
+                        <h3>ZOIS</h3>
+                        <p>Composes SentinelTouch, VIPER, and encrypted ML-as-a-service into one zero-trust information system. It validates the architecture end to end.</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <!-- Committee & cite -->
+    <div class="container">
+        <div class="two-col">
+            <section id="committee">
+                <h2 class="section-title">Supervisory Committee</h2>
+                <ul class="committee-list">
+                    <li><strong>Michel A. Kinsy</strong><span class="role">Chair &amp; Advisor</span></li>
+                    <li><span>Ni Trieu</span><span class="role">Member</span></li>
+                    <li><span>Muslum Ozgur Ozmen</span><span class="role">Member</span></li>
+                    <li><span>Adil Ahmad</span><span class="role">Member</span></li>
+                </ul>
+            </section>
+
+            <section id="cite">
+                <h2 class="section-title">Cite</h2>
+                <div class="cite-box">
+                    <button class="copy-btn" onclick="copyCite(this)">Copy</button>
+<pre class="bibtex" id="bibtex">@phdthesis{njungle2026dissertation,
+  author = {Njungle, Nges Brian},
+  title  = {Enabling Scalable and Practical
+            Design Automation for Emerging
+            Privacy-Preserving Technologies},
+  school = {Arizona State University},
+  year   = {2026},
+  month  = {December}
+}</pre>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <footer id="contact">
+        <h2 class="section-title">Contact</h2>
+        <p class="contact-lead">Nges is always open to discussing research, engineering projects, or new opportunities.</p>
+
+        <span class="contact-email">Email: nges&lt;dot&gt;brian&lt;@&gt;gmail&lt;dot&gt;com</span>
+
+        <div class="social">
+            <a href="https://github.com/ngesbrian" target="_blank">GitHub</a>
+            <a href="https://www.linkedin.com/in/nges-brian-6aba38111/" target="_blank">LinkedIn</a>
+            <a href="https://scholar.google.com/citations?user=sv5GKp0AAAAJ&amp;hl=en&amp;oi=ao" target="_blank">Google Scholar</a>
+            <a href="CV.pdf" target="_blank">Resume</a>
+        </div>
+
+        <p class="copyright">&copy; 2026 Nges Brian Njungle</p>
+    </footer>
+
+    <script>
+        // Copy BibTeX
+        function copyCite(btn) {
+            const text = document.getElementById('bibtex').innerText;
+            navigator.clipboard.writeText(text).then(() => {
+                btn.textContent = 'Copied';
+                setTimeout(() => { btn.textContent = 'Copy'; }, 1500);
+            });
+        }
+    </script>
+
+</body>
+</html>
